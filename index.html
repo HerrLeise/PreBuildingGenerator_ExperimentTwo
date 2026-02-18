@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isometric Asset Generator</title>
+  <style>
+    :root { font-family: Inter, system-ui, Arial, sans-serif; }
+    body { margin: 0; background: #111827; color: #e5e7eb; }
+    .app { display: grid; grid-template-columns: 340px 1fr; min-height: 100vh; }
+    .panel { padding: 12px; background: #1f2937; overflow: auto; }
+    .viewport { padding: 12px; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; }
+    fieldset { border: 1px solid #374151; margin: 0 0 10px; }
+    label { display: block; margin-bottom: 8px; font-size: 13px; }
+    input, select, button, textarea { width: 100%; box-sizing: border-box; margin-top: 2px; background: #111827; color: #e5e7eb; border: 1px solid #374151; padding: 6px; }
+    button { cursor: pointer; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    canvas { background: #0b1020; border: 1px solid #374151; max-width: 100%; }
+    #gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+    .thumb { border: 1px solid #374151; padding: 6px; background: #0f172a; }
+    .thumb img { width: 100%; display: block; }
+    .status { font-size: 12px; color: #9ca3af; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="panel">
+      <h2>Asset Controls</h2>
+      <div id="controls"></div>
+    </aside>
+    <main class="viewport">
+      <div>
+        <canvas id="sceneCanvas" width="900" height="620"></canvas>
+      </div>
+      <section>
+        <h3>Session Gallery</h3>
+        <div id="gallery"></div>
+      </section>
+      <div class="status" id="status">Ready.</div>
+    </main>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
